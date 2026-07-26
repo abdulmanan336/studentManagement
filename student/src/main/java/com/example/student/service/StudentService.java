@@ -1,13 +1,14 @@
 package com.example.student.service;
 
 import com.example.student.dto.StudentDTO;
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface StudentService {
 
     StudentDTO createStudent(StudentDTO dto);
 
-    List<StudentDTO> getAllStudents();
+    Page<StudentDTO> getAllStudents(Pageable pageable);
 
     StudentDTO getStudentById(String id);
 

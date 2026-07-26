@@ -8,8 +8,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 
 @Tag(
         name = "Student API",
@@ -48,9 +49,9 @@ public class StudentController {
             description = "Students found successfully"
     )
     @GetMapping
-    public List<StudentDTO> getAllStudents() {
+    public Page<StudentDTO> getAllStudents(@PageableDefault(size = 10) Pageable pageable) {
 
-        return studentService.getAllStudents();
+        return studentService.getAllStudents(pageable);
     }
 
 
