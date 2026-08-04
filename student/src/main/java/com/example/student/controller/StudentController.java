@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 @Tag(
         name = "Student API",
@@ -32,13 +33,13 @@ public class StudentController {
             responseCode = "200",
             description = "Student created successfully"
     )
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public StudentDTO createStudent(
             @Valid @RequestBody StudentDTO dto
     ) {
         return studentService.createStudent(dto);
     }
-
 
     @Operation(
             summary = "Get all students",
@@ -48,12 +49,12 @@ public class StudentController {
             responseCode = "200",
             description = "Students found successfully"
     )
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping
     public Page<StudentDTO> getAllStudents(@PageableDefault(size = 10) Pageable pageable) {
 
         return studentService.getAllStudents(pageable);
     }
-
 
     @Operation(
             summary = "Get student by id",
@@ -67,6 +68,7 @@ public class StudentController {
             responseCode = "404",
             description = "Student not found"
     )
+    @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/{id}")
     public StudentDTO getStudentById(
             @PathVariable String id
@@ -74,7 +76,6 @@ public class StudentController {
 
         return studentService.getStudentById(id);
     }
-
 
     @Operation(
             summary = "Update student",
@@ -88,6 +89,7 @@ public class StudentController {
             responseCode = "404",
             description = "Student not found"
     )
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public StudentDTO updateStudent(
             @PathVariable String id,
@@ -96,8 +98,7 @@ public class StudentController {
 
         return studentService.updateStudent(id, dto);
     }
-
-
+    
     @Operation(
             summary = "Delete student",
             description = "Deletes student using id"
@@ -106,6 +107,7 @@ public class StudentController {
             responseCode = "200",
             description = "Student deleted successfully"
     )
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public void deleteStudent(
             @PathVariable String id

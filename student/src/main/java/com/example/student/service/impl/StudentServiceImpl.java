@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class StudentServiceImpl implements StudentService {
-
     private static final Logger log =
             LoggerFactory.getLogger(StudentServiceImpl.class);
 
@@ -24,7 +23,6 @@ public class StudentServiceImpl implements StudentService {
 
     @Autowired
     private StudentTransformer transformer;
-
 
     @Override
     public StudentDTO createStudent(StudentDTO dto) {
@@ -48,7 +46,6 @@ public class StudentServiceImpl implements StudentService {
         return transformer.domainToDto(saved);
     }
 
-
     @Override
     public Page<StudentDTO> getAllStudents(Pageable pageable) {
 
@@ -64,7 +61,6 @@ public class StudentServiceImpl implements StudentService {
 
         return students;
     }
-
 
     @Override
     public StudentDTO getStudentById(String id) {
@@ -83,7 +79,6 @@ public class StudentServiceImpl implements StudentService {
 
         return transformer.domainToDto(student);
     }
-
 
     @Override
     public StudentDTO updateStudent(String id, StudentDTO dto) {
@@ -114,7 +109,6 @@ public class StudentServiceImpl implements StudentService {
 
         return transformer.domainToDto(updated);
     }
-
 
     @Override
     public void deleteStudent(String id) {
