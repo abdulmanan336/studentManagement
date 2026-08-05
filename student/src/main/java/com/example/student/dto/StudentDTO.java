@@ -1,11 +1,9 @@
 package com.example.student.dto;
 
-import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.*;
 import lombok.*;
+
+import java.time.LocalDate;
 
 @Data
 @NoArgsConstructor
@@ -13,62 +11,51 @@ import lombok.*;
 @Builder
 public class StudentDTO {
 
+    @NotBlank(message = "Roll number is required")
+    private String rollNumber;
 
-    @Schema(
-            description = "Student first name",
-            example = "Abdul"
-    )
-    @NotBlank
+    @NotBlank(message = "First name is required")
     private String firstName;
 
-
-    @Schema(
-            description = "Student last name",
-            example = "Manan"
-    )
-    @NotBlank
+    @NotBlank(message = "Last name is required")
     private String lastName;
 
-
-    @Schema(
-            description = "Student email address",
-            example = "abdul@gmail.com"
-    )
-    @Email
-    @NotBlank
+    @Email(message = "Please enter a valid email address")
+    @NotBlank(message = "Email is required")
     private String email;
 
-
-    @Schema(
-            description = "Student phone number",
-            example = "03001234567"
-    )
-    @NotBlank
+    @NotBlank(message = "Phone number is required")
     private String phone;
 
-
-    @Schema(
-            description = "Student age should be 16 or above",
-            example = "20"
-    )
-    @NotNull
-    @Min(16)
+    @NotNull(message = "Age is required")
+    @Min(value = 16, message = "Age must be at least 16")
     private Integer age;
 
-
-    @Schema(
-            description = "Student gender",
-            example = "Male"
-    )
-    @NotBlank
+    @NotBlank(message = "Gender is required")
     private String gender;
 
-
-    @Schema(
-            description = "Student home address",
-            example = "Toba Tek Singh"
-    )
-    @NotBlank
+    @NotBlank(message = "Address is required")
     private String address;
 
+    @NotBlank(message = "Department is required")
+    private String department;
+
+    @NotBlank(message = "Program is required")
+    private String program;
+
+    @NotNull(message = "Semester is required")
+    @Min(value = 1, message = "Semester must be at least 1")
+    @Max(value = 8, message = "Semester cannot be greater than 8")
+    private Integer semester;
+
+    @DecimalMin(value = "0.0", message = "CGPA cannot be less than 0")
+    @DecimalMax(value = "4.0", message = "CGPA cannot be greater than 4.0")
+    @NotNull(message = "CGPA is required")
+    private Double cgpa;
+
+    @NotBlank(message = "Status is required")
+    private String status;
+
+    @NotNull(message = "Admission date is required")
+    private LocalDate admissionDate;
 }

@@ -8,5 +8,7 @@ public interface StudentRepository extends MongoRepository<StudentDomain, String
 
     Optional<StudentDomain> findByEmail(String email);
 
+    Optional<StudentDomain> findByRollNumber(String rollNumber);
+
 
 }

@@ -37,6 +37,14 @@ public class StudentServiceImpl implements StudentService {
                     );
                 });
 
+        repository.findByRollNumber(dto.getRollNumber())
+                .ifPresent(existing -> {
+                    log.warn("Student already exists with roll number: {}", dto.getRollNumber());
+                    throw new IllegalArgumentException(
+                            "Student with roll number " + dto.getRollNumber() + " already exists"
+                    );
+                });
+
         StudentDomain student = transformer.dtoToDomain(dto);
 
         StudentDomain saved = repository.save(student);

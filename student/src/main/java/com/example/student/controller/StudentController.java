@@ -4,6 +4,7 @@ import com.example.student.dto.StudentDTO;
 import com.example.student.service.StudentService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import com.example.student.response.ApiResponseDTO;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,10 +36,17 @@ public class StudentController {
     )
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
-    public StudentDTO createStudent(
+    public ApiResponseDTO<StudentDTO> createStudent(
             @Valid @RequestBody StudentDTO dto
     ) {
-        return studentService.createStudent(dto);
+
+        StudentDTO student = studentService.createStudent(dto);
+
+        return new ApiResponseDTO<>(
+                true,
+                "Student created successfully",
+                student
+        );
     }
 
     @Operation(
@@ -51,9 +59,18 @@ public class StudentController {
     )
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping
-    public Page<StudentDTO> getAllStudents(@PageableDefault(size = 10) Pageable pageable) {
+    public ApiResponseDTO<Page<StudentDTO>> getAllStudents(
+            @PageableDefault(size = 10) Pageable pageable
+    ) {
 
-        return studentService.getAllStudents(pageable);
+        Page<StudentDTO> students =
+                studentService.getAllStudents(pageable);
+
+        return new ApiResponseDTO<>(
+                true,
+                "Students fetched successfully",
+                students
+        );
     }
 
     @Operation(
@@ -70,11 +87,17 @@ public class StudentController {
     )
     @PreAuthorize("hasAnyRole('USER','ADMIN')")
     @GetMapping("/{id}")
-    public StudentDTO getStudentById(
+    public ApiResponseDTO<StudentDTO> getStudentById(
             @PathVariable String id
     ) {
 
-        return studentService.getStudentById(id);
+        StudentDTO student = studentService.getStudentById(id);
+
+        return new ApiResponseDTO<>(
+                true,
+                "Student found successfully",
+                student
+        );
     }
 
     @Operation(
@@ -91,14 +114,20 @@ public class StudentController {
     )
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
-    public StudentDTO updateStudent(
+    public ApiResponseDTO<StudentDTO> updateStudent(
             @PathVariable String id,
             @Valid @RequestBody StudentDTO dto
     ) {
 
-        return studentService.updateStudent(id, dto);
+        StudentDTO student = studentService.updateStudent(id, dto);
+
+        return new ApiResponseDTO<>(
+                true,
+                "Student updated successfully",
+                student
+        );
     }
-    
+
     @Operation(
             summary = "Delete student",
             description = "Deletes student using id"
@@ -109,10 +138,16 @@ public class StudentController {
     )
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
-    public void deleteStudent(
+    public ApiResponseDTO<Void> deleteStudent(
             @PathVariable String id
     ) {
 
         studentService.deleteStudent(id);
+
+        return new ApiResponseDTO<>(
+                true,
+                "Student deleted successfully",
+                null
+        );
     }
 }
