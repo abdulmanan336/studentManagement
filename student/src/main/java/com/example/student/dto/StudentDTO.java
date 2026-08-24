@@ -5,11 +5,14 @@ import lombok.*;
 
 import java.time.LocalDate;
 
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class StudentDTO {
+
+    private String id;
 
     @NotBlank(message = "Roll number is required")
     private String rollNumber;

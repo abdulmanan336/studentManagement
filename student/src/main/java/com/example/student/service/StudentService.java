@@ -4,6 +4,8 @@ import com.example.student.dto.StudentDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.util.UUID;
+
 public interface StudentService {
 
     StudentDTO createStudent(StudentDTO dto);

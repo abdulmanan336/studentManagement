@@ -14,6 +14,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.security.access.prepost.PreAuthorize;
 
+import java.util.UUID;
+
 @Tag(
         name = "Student API",
         description = "APIs for managing students"

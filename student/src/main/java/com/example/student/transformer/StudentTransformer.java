@@ -11,6 +11,7 @@ public class StudentTransformer {
     public StudentDomain dtoToDomain(StudentDTO dto) {
 
         return StudentDomain.builder()
+                .id(dto.getId())
                 .rollNumber(dto.getRollNumber())
                 .firstName(dto.getFirstName())
                 .lastName(dto.getLastName())
@@ -32,6 +33,7 @@ public class StudentTransformer {
     public StudentDTO domainToDto(StudentDomain student) {
 
         return StudentDTO.builder()
+                .id(student.getId())
                 .rollNumber(student.getRollNumber())
                 .firstName(student.getFirstName())
                 .lastName(student.getLastName())
